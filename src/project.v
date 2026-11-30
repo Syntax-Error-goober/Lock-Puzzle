@@ -10,18 +10,29 @@ module tt_um_example (
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
     output wire [7:0] uio_out,  // IOs: Output path
-    output wire [7:0] uio_oe,   // IOs: Enable path (active high: 0=input, 1=output)
-    input  wire       ena,      // always 1 when the design is powered, so you can ignore it
-    input  wire       clk,      // clock
-    input  wire       rst_n     // reset_n - low to reset
+    output wire [7:0] uio_oe,   // IOs: Enable path
+    input  wire       ena,
+    input  wire       clk,
+    input  wire       rst_n
 );
 
-  // All output pins must be assigned. If not used, assign to 0.
-  assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
+
+wire match3 =  ui_in[3];
+wire match2 = ~ui_in[2];
+wire match1 =  ui_in[1];
+wire match0 = ~ui_in[0];
+wire [2:0] match_count = match3 + match2 + match1 + match0;
+
+  // cold output
+  assign uo_out[0] = (match_count < 2);
+  // warm output
+  assign uo_out[1] = (match_count == 2) || (match_count == 3);
+  //correct output
+  assign uo_out[2] = (match_count ==4);
+  assign uo_out[7:3] = 5'b00000;
   assign uio_out = 0;
   assign uio_oe  = 0;
 
-  // List all unused inputs to prevent warnings
   wire _unused = &{ena, clk, rst_n, 1'b0};
 
 endmodule
