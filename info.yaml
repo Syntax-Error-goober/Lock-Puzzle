@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Switch Lock"      # Project title
-  author:       ""      # Your name
+  author:       "Syntax-Error-goober" # Public GitHub username
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Four-switch guessing puzzle with cold, warm, and unlocked outputs"
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
